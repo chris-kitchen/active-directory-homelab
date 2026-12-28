@@ -74,3 +74,61 @@ Get-ADPrincipalGroupMembership -Identity mreed |
 I linked a Group Policy Object to the Sales OU and enabled **Prohibit access to Control Panel and PC settings**. I verified the policy configuration in Group Policy Management. The workstation test is still pending.
 
 My next test is to sign in to the same domain-joined workstation with two test accounts. I expect the Sales user to be blocked from opening Control Panel and the IT user to retain access. I’ll compare the applied user policies with `gpresult /scope user /r` in each session and record the results.
+
+## Lab screenshots
+
+These [screenshots](screenshots/) show the original lab accounts. Expand each section to see the results.
+
+<details>
+<summary>Directory structure</summary>
+
+Four departmental OUs sit under Employees in Active Directory Users and Computers.
+
+![Directory structure](screenshots/Organizational-Unit-Structure.png)
+
+</details>
+
+<details>
+<summary>Departmental security groups</summary>
+
+Get-ADGroup shows that each staff group is a global security group.
+
+![Departmental security groups](screenshots/Department-Security-Groups.png)
+
+</details>
+
+<details>
+<summary>Finance account verification</summary>
+
+Daniel Cooper’s account is disabled, located in the Finance OU, and a member of Finance-Staff.
+
+![Finance account verification](screenshots/Automated-User-Provisioning.png)
+
+</details>
+
+<details>
+<summary>Duplicate prevention</summary>
+
+PowerShell lists user attributes and shows four existing usernames skipped on a second import.
+
+![Duplicate prevention](screenshots/Bulk-User-Provisioning-Validation.png)
+
+</details>
+
+<details>
+<summary>Group membership checks</summary>
+
+A PowerShell loop lists six users across the four departmental groups.
+
+![Group membership checks](screenshots/Security-Group-Memberships.png)
+
+</details>
+
+<details>
+<summary>Sales Group Policy</summary>
+
+The Control Panel restriction is enabled in Group Policy Management. Workstation testing is pending.
+
+![Sales Group Policy](screenshots/Sales-Group-Policy.png)
+
+</details>
