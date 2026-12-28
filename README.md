@@ -8,9 +8,39 @@ I ran the import again to check for duplicates. The script skipped existing acco
 
 I configured Active Directory Domain Services and DNS on `DC01`, the domain controller for `corp.example.test`. I created a separate organizational unit (OU) for each department under `Employees` and a security group for each department’s staff.
 
-My PowerShell script, `Create-Users.ps1`, reads employee records from `employees.csv`. It checks whether the username already exists, uses the department to select the OU and security group, and reports errors during provisioning.
+My original PowerShell script reads employee records from `employees.csv`. It checks whether the username already exists, uses the department to select the OU and security group, and reports errors during provisioning. The published version uses a fictional sample CSV and retrieves domain information dynamically.
 
 The OU and group serve different purposes. For a Sales employee, the OU determines which departmental policies apply. The `Sales-Staff` group lets me assign permissions to the department as a whole.
+
+## Automation files
+
+| File | Purpose |
+| --- | --- |
+| [Create-Users.ps1](Create-Users.ps1) | CSV-driven user provisioning, department mapping, OU and group validation, duplicate checks, and error handling. |
+| [employees-sample.csv](employees-sample.csv) | Fictional input records with FirstName, LastName, Username, and Department columns. |
+
+The script imports the Active Directory module, discovers the domain's distinguished name and DNS name, and locates the sample CSV relative to the script. For each employee, it validates the department mapping, security group, and OU; skips existing usernames; creates a disabled user account; and assigns group membership. It reports success or a warning for each record.
+
+### Lab prerequisites and usage
+
+- A Windows Server Active Directory lab with the ActiveDirectory PowerShell module and appropriately delegated permissions.
+- An Employees OU at the domain root containing IT, Finance, Sales, and Human Resources child OUs.
+- Existing IT-Staff, Finance-Staff, Sales-Staff, and HR-Staff security groups mapped to those departments.
+- The script and sample CSV stored together in the same folder.
+
+Review the sample records and target domain before running the script. In an isolated lab only, open PowerShell in the repository folder and run:
+
+```powershell
+.\Create-Users.ps1
+```
+
+The script makes real directory changes, so it should not be executed against a production domain. New accounts are disabled; enabling them and setting passwords are separate onboarding steps.
+
+### Testing status and limitations
+
+- The original lab script was tested for account creation, department group assignment, and skipping existing accounts on a second run.
+- The revised portfolio script and fictional CSV are published for demonstration. The sample CSV import was verified, and an earlier revision passed a syntax check; the final revised script has not yet been tested end to end against Active Directory.
+- If account creation succeeds but group assignment fails, the user may remain in AD without the intended group. A subsequent run skips existing users, so manual remediation may be needed.
 
 ## What I verified
 
